@@ -292,7 +292,8 @@ country_code <- function(name) {
   codes[[name]] %||% name
 }
 
-# ----- Header (Blevins style: name uppercase, date on a separate line) -----
+# ----- Header: name, then address on the left and contact on the right -----
+# The date is in the footer only.
 build_header <- function() {
   addr <- paste(vapply(profile$address, tex_escape, character(1)), collapse = "\\\\\n")
   cit  <- paste(vapply(profile$citizenship, function(c) tex_escape(country_code(c)), character(1)),
@@ -304,9 +305,7 @@ build_header <- function() {
   initials <- paste(substr(strsplit(profile$name, "[ -]+")[[1]], 1, 1), collapse = "")
   c(
     paste0("\\gdef\\cvinitials{", tex_escape(initials), "}\\gdef\\cvdate{", tex_escape(today), "}%"),
-    paste0("\\noindent{\\LARGE\\uppercase{", tex_escape(profile$name), "}}\\par"),
-    "\\vspace{0.4em}",
-    paste0("\\noindent ", tex_escape(today), "\\par"),
+    paste0("\\noindent{\\LARGE\\bfseries\\textls[40]{\\MakeUppercase{", tex_escape(profile$name), "}}}\\par"),
     "\\vspace{0.8em}",
     "\\noindent",
     "\\begin{minipage}[t]{0.7\\textwidth}\\raggedright",
@@ -315,6 +314,9 @@ build_header <- function() {
     "\\begin{minipage}[t]{0.28\\textwidth}\\raggedright",
     paste0("\\href{", profile$website, "}{", tex_escape(website_display), "}\\\\"),
     paste0("\\href{mailto:", profile$email, "}{", tex_escape(profile$email), "}\\\\"),
+    if (!is.null(profile$googlescholar))
+      paste0("\\href{https://scholar.google.com/citations?user=", profile$googlescholar,
+             "}{Google Scholar}\\\\"),
     paste0(tex_escape(profile$phone), " (office)\\\\"),
     paste0("Citizenship: ", cit),
     "\\end{minipage}",
@@ -350,9 +352,10 @@ build_topics <- function() {
 }
 
 # ----- Appointments and affiliations -----
-# Cornell roles sit under a Cornell subheading; the rest follow after a small
-# gap with no heading. The date column and years-only format match Editorial
-# and Service. Current roles come first, then YAML order.
+# Cornell roles sit under a Cornell subheading and the rest under "Other
+# appointments", so the reader sees where the Cornell group ends. The date
+# column and years-only format match Editorial and Service. Current roles
+# come first, then YAML order.
 build_appointments <- function() {
   current_items <- Filter(function(x) isTRUE(x$current), employment)
   past_items    <- Filter(function(x) !isTRUE(x$current), employment)
@@ -370,7 +373,7 @@ build_appointments <- function() {
   c(
     cv_subsection("Cornell University, Ithaca, NY"),
     vapply(Filter(is_cornell, items), role_entry, character(1), show_institution = FALSE),
-    "\\medskip",
+    cv_subsection("Other appointments"),
     vapply(Filter(Negate(is_cornell), items), role_entry, character(1), show_institution = TRUE)
   )
 }
@@ -380,23 +383,29 @@ build_working_papers <- function() {
   items <- Filter(function(p) !is_publication(p), papers)
   if (length(items) == 0) return(character(0))
   items <- items[order(vapply(items, stage_rank, integer(1)), seq_along(items))]
-  out <- "\\begin{enumerate}"
-  for (p in items) {
+  # Same layout as Publications: "Authors, ``Title''. Status, Journal." with a
+  # hanging indent, numbered from the top.
+  out <- character(0)
+  for (i in seq_along(items)) {
+    p <- items[[i]]
     title <- if (!is.null(p$doi)) {
-      paste0("\\href{", p$doi, "}{", tex_escape(p$title), "}")
+      paste0("\\href{", p$doi, "}{``", tex_escape(p$title), "''}")
     } else {
-      tex_escape(p$title)
+      paste0("``", tex_escape(p$title), "''")
     }
     auths <- render_authors(p$authors)
     status <- status_label(p$status)
-    if (!is.null(p$journal)) status <- paste0(status, ", ", tex_escape(p$journal))
+    if (!is.null(p$journal)) status <- paste0(status, ", \\textit{", tex_escape(p$journal), "}")
     pills <- render_link_pills(p$links)
-    out <- c(out, paste0(
-      "\\item ", title, " \\\\ ",
-      auths, " \\\\ \\textit{", status, "}", pills
-    ))
+    out <- c(out, numbered_entry(i, paste0(auths, ", ", title, ". ", status, ".", pills)))
   }
-  c(out, "\\end{enumerate}")
+  out
+}
+
+# One numbered entry with a hanging indent, so wrapped lines align after "N."
+numbered_entry <- function(num, body) {
+  paste0("\\noindent\\hangindent=2.2em\\hangafter=1",
+         "\\makebox[2em][r]{", num, ".}\\hspace{0.2em}", body, "\\par")
 }
 
 # ----- Publications (published + accepted, newest at top, numbered oldest=1) -----
@@ -443,20 +452,22 @@ build_book_chapters <- function() {
   }, papers)
   if (length(ch) == 0) return(character(0))
   ch <- ch[order(vapply(ch, function(p) -as.integer(p$year %||% 0L), integer(1)))]
-  out <- "\\begin{enumerate}"
-  for (p in ch) {
+  # Same layout and numbering as Publications (newest at top, oldest = 1).
+  out <- character(0)
+  for (i in seq_along(ch)) {
+    p <- ch[[i]]
     title <- if (!is.null(p$doi)) {
       paste0("\\href{", p$doi, "}{``", tex_escape(p$title), "''}")
     } else {
       paste0("``", tex_escape(p$title), "''")
     }
     auths <- render_authors(p$authors)
-    out <- c(out, paste0(
-      "\\item ", auths, ", ", title, ". \\textit{", tex_escape(p$journal), "}, ",
-      as.character(p$year), "."
-    ))
+    out <- c(out, numbered_entry(length(ch) - i + 1L, paste0(
+      auths, ", ", title, ". \\textit{", tex_escape(p$journal), "} (",
+      as.character(p$year), ")."
+    )))
   }
-  c(out, "\\end{enumerate}")
+  out
 }
 
 # ----- Teaching (one row per course, terms+years aggregated) -----
@@ -659,6 +670,9 @@ build_talks <- function() {
   out <- character(0)
   for (y in unique(years)) {
     venues <- vapply(items[years == y], entry, character(1))
+    # Several papers at one meeting would repeat the venue; list it once with a count.
+    n_at <- table(venues)[unique(venues)]
+    venues <- ifelse(n_at > 1, paste0(names(n_at), " (", n_at, " presentations)"), names(n_at))
     # A busy year runs over a dozen lines, so let this paragraph break across
     # pages; the preamble's \interlinepenalty=10000 would otherwise push it
     # whole to the next page and leave a gap.
@@ -792,18 +806,18 @@ build_languages <- function() {
 body <- c(
   build_header(),
   # ----- Identity / position -----
-  cv_section("Appointments and Affiliations"),        build_appointments(),
+  cv_section("Appointments & Affiliations"),          build_appointments(),
   cv_section("Editorial Positions"),                  build_editorial(),
   cv_section("Education"),                            build_education(),
   cv_section("Fields"),                               build_topics(),
   # ----- Scholarly output -----
-  cv_section("Work in progress"),                     build_working_papers(),
   cv_section("Publications"),                         build_publications(),
+  cv_section("Work in progress"),                     build_working_papers(),
   cv_section("Book Chapters"),                        build_book_chapters(),
-  cv_section("Honors and Fellowships"),               build_awards(),
+  cv_section("Honors & Fellowships"),                 build_awards(),
   cv_section("Grants"),                               build_grants(),
   build_keynotes(),                                   # adds its own heading
-  cv_section("Conferences and Seminars"),             build_talks(),
+  cv_section("Conferences & Seminars"),               build_talks(),
   # ----- Teaching, advising, service (admin / institutional) -----
   cv_section("Teaching"),                             build_teaching(),
   cv_section("Graduate Students"),                    build_students(),

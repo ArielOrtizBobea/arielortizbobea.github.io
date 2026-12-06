@@ -81,6 +81,12 @@
   field: Applied Economics
   chair_role: chair
 
+- name: Joshua Fan
+  level: phd
+  field: Computer Science
+  year_end: 2026
+  placement: Software Engineer, Google
+
 - name: Qingli Fan
   level: phd
   field: Economics
@@ -137,19 +143,27 @@
 
 # ======================== MS STUDENTS ========================
 
-- name: Zhuoyan Han
-  level: ms
-  field: Applied Economics
-  chair_role: chair
-
-- name: Trent Claessens
-  level: ms
-  field: Applied Economics
-
 - name: Yichen Li
   level: ms
   field: Applied Economics and Management
   chair_role: chair
+
+- name: Qingyuan Liu
+  level: ms
+  field: Applied Economics
+  year_end: 2026
+
+- name: Trent Claessens
+  level: ms
+  field: Applied Economics
+  year_end: 2026
+
+- name: Zhuoyan Han
+  level: ms
+  field: Applied Economics
+  chair_role: chair
+  year_end: 2026
+  placement: PhD student in Hotel Administration, Cornell University
 
 - name: Ziyi Lin
   level: ms

@@ -24,6 +24,69 @@
 #   editorial        Editorial boards, deputy editorships, etc.
 
 # ======================== DEPARTMENT ========================
+# Added 2026-11-27 from the annual self-reports (Annual reports/2020-2026).
+# Review committees are listed by type only, without the candidate's name.
+
+- role: Member, internal review committee, reappointment of an assistant professor
+  year_start: 2026
+  year_end: 2027
+  kind: department
+
+- role: Member, internal review committee, tenure case
+  year_start: 2025
+  year_end: 2026
+  kind: department
+
+- role: Chair, Faculty search committee, AEP tenure-track open rank
+  year_start: 2024
+  year_end: 2025
+  kind: department
+
+- role: Member, Graduate Studies Committee
+  year_start: 2023
+  year_end: 2026
+  kind: department
+
+- role: Member, internal review committee, reappointment of an assistant professor
+  year_start: 2022
+  year_end: 2023
+  kind: department
+
+- role: Member, AEP seminar committee
+  year_start: 2022
+  year_end: 2023
+  kind: department
+
+- role: Member, MS and PhD curriculum review committee
+  year_start: 2022
+  year_end: 2023
+  kind: department
+
+- role: Member, Web steering committee
+  year_start: 2022
+  year_end: 2022
+  kind: department
+
+- role: Member, PhD qualifying exam committee
+  group: Applied Economics and Management PhD program
+  year_start: 2020
+  year_end: 2023
+  kind: department
+
+- role: Advisor, MPS concentration in Environmental, Energy and Resource Economics
+  year_start: 2020
+  year_end: 2025
+  kind: department
+
+- role: Member, Awards committee
+  year_start: 2020
+  year_end: 2022
+  kind: department
+
+- role: Member, Social and wellness committee
+  year_start: 2019
+  year_end: 2022
+  kind: department
 
 - role: Member, Theory competency committee
   group: Applied Economics and Management PhD program
@@ -47,9 +110,16 @@
   current: true
   kind: university
 
-- role: Advisory Board Member, Office of Faculty Development and Diversity
+- role: Member, Environment and Sustainability Curriculum Committee
+  group: College of Agriculture and Life Sciences
   institution: Cornell University
   year_start: 2025
+  year_end: 2027
+  kind: university
+
+- role: Advisory Board Member, Office of Faculty Development and Diversity
+  institution: Cornell University
+  year_start: 2024
   current: true
   kind: university
 
@@ -67,10 +137,16 @@
   current: true
   kind: university
 
-- role: Advisory board member, Cornell Institute for Climate Smart Solutions
+- role: Faculty adviser, Diversity in Cornell Economics (DICE) graduate student group
   institution: Cornell University
-  year_start: 2016
-  year_end: 2019
+  year_start: 2020
+  year_end: 2025
+  kind: university
+
+- role: Member, Steering Committee for California-New York Climate Innovation Highway
+  institution: Cornell University
+  year_start: 2021
+  year_end: 2021
   kind: university
 
 - role: Member, Food Security Working Group
@@ -80,16 +156,10 @@
   year_end: 2020
   kind: university
 
-- role: Faculty adviser, Diversity in Cornell Economics (DICE) graduate student group
+- role: Advisory board member, Cornell Institute for Climate Smart Solutions
   institution: Cornell University
-  year_start: 2019
-  year_end: 2022
-  kind: university
-
-- role: Member, Steering Committee for California-New York Climate Innovation Highway
-  institution: Cornell University
-  year_start: 2021
-  year_end: 2021
+  year_start: 2016
+  year_end: 2019
   kind: university
 
 # ======================== FACULTY SENATE ========================

@@ -4,13 +4,14 @@
 # today; a future template may pick up the address / contact block.
 #
 # Required fields:  name, email, address
-# Optional fields:  phone, website, citizenship, born, languages
+# Optional fields:  phone, website, googlescholar, citizenship, born, languages
 
 name: Ariel Ortiz-Bobea
 
 email: ao332@cornell.edu
 phone: 607.255.0220
 website: https://arielortizbobea.github.io
+googlescholar: MALB7wEAAAAJ   # user ID from the Scholar profile URL
 
 address:
   - Charles H. Dyson School of Applied Economics and Management

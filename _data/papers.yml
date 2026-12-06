@@ -45,6 +45,12 @@
   status: "In preparation"
   # thumbnail: /assets/images/papers/
 
+- title: "Nature and agricultural innovation"
+  authors:
+    - Ariel Ortiz-Bobea
+  status: "In preparation"
+  # thumbnail: /assets/images/papers/
+
 - title: "Creative destruction or lasting decline? Evidence from U.S. post-disaster recovery"
   authors:
     - Yurou He
@@ -66,6 +72,37 @@
     resilience.
   # thumbnail: /assets/images/papers/
 
+- title: "Heat shocks and agricultural loan repayment"
+  authors:
+    - Jerzy Z. Jaromczyk
+    - Jennifer Ifft
+    - Ariel Ortiz-Bobea
+  status: "In preparation"
+  # thumbnail: /assets/images/papers/
+
+- title: "The cost of ignoring water quality in non-market allocation"
+  authors:
+    - Jeisson Prieto
+    - Stefano Galelli
+    - Ariel Ortiz-Bobea
+  status: "In preparation"
+  # thumbnail: /assets/images/papers/
+
+- title: "Unmanaged retreat: housing investment and relocation under wildfire risk"
+  authors:
+    - Yurou He
+    - Ariel Ortiz-Bobea
+  status: "In preparation"
+  # thumbnail: /assets/images/papers/
+
+- title: "Disasters, property tax assessments, and tax burden inequality"
+  authors:
+    - Yurou He
+    - Ariel Ortiz-Bobea
+  status: "In preparation"
+  # thumbnail: /assets/images/papers/
+
+# Earlier version of the Prieto-Galelli paper above (SSRN 6575898), kept for reference.
 #- title: "Recovering Revealed Preferences of Centralized Decision-Makers: Evidence from Water Allocation in the Panama Canal"
 #  authors:
 #    - Jeisson Prieto
@@ -731,10 +768,11 @@
   thumbnail: /assets/images/papers/science.adn3747-fa.jpg
 
 - title: "Double cropping as an adaptation to climate change in the United States"
+  # Author order per the published article (Crossref): Gammans, Mérel, Ortiz-Bobea.
   authors:
     - Matthew Gammans
-    - Ariel Ortiz-Bobea
     - Pierre Mérel
+    - Ariel Ortiz-Bobea
   status: "Published"
   year: 2024
   journal: "American Journal of Agricultural Economics"

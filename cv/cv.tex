@@ -15,14 +15,21 @@
 \usepackage[T1]{fontenc}
 \usepackage{libertinus}               % Libertinus Serif — humanist modern serif widely used in academic LaTeX
 \usepackage[margin=1in,top=0.9in,bottom=0.9in]{geometry}
-\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}                % \textls letterspacing for headings
+\usepackage{hyperref}                 % link colours set by \hypersetup below
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{xcolor}
+% One accent colour, used only for links. This dark blue prints close to
+% black on a grayscale printer. The gray is for the footer.
+\definecolor{cvlink}{RGB}{0,62,130}
+\definecolor{cvgray}{gray}{0.45}
 \usepackage{fancyhdr}
 \usepackage{lastpage}                 % for "page X of N" in the footer
 \usepackage{needspace}                % keep a section heading with its first content lines
+
+\hypersetup{colorlinks=true,urlcolor=cvlink,linkcolor=cvlink,citecolor=cvlink}
 
 % ----- Paragraph & list defaults -----
 \setlength{\parindent}{0pt}
@@ -38,7 +45,7 @@
 \setlist[itemize,2]{leftmargin=1.5em,label={}}
 \setlist[enumerate]{leftmargin=2em,labelsep=0.5em,itemsep=0.25em,parsep=0pt,topsep=0.2em}
 
-% ----- Section macro: plain UPPERCASE with thin rule below -----
+% ----- Section macro: letterspaced capitals with a rule below -----
 % \Needspace guarantees the heading sits with at least 4 lines of
 % content on the same page (avoids the orphan-heading at page bottom).
 % It measures the space left on the page; plain \needspace instead adds
@@ -48,25 +55,26 @@
 \makeatletter
 \newcommand{\cvsection}[1]{%
   \Needspace{4\baselineskip}%
-  \par\vspace{1.0em}%
-  \noindent\uppercase{#1}\par\nobreak
-  \vspace{0.25em}%
-  {\color{black!75}\hrule height 0.4pt}%
-  \nobreak\vspace{0.45em}%
+  \par\vspace{1.2em}%
+  \noindent{\textls[60]{\MakeUppercase{#1}}}\par\nobreak
+  \vspace{0.2em}%
+  {\hrule height 0.9pt}%
+  \nobreak\vspace{0.5em}%
   \@afterheading
 }
 
 % ----- Sub-heading inside sections (e.g. service kinds, talk years) -----
 \newcommand{\cvsubsection}[1]{%
-  \par\vspace{0.3em}%
-  \noindent\textit{#1}\par\nobreak
+  \par\vspace{0.45em}%
+  \noindent\textbf{#1}\par\nobreak
   \@afterheading
 }
 \makeatother
 
-% ----- Pill macro: small rounded badge for links (e.g. [code], [preprint]) -----
-\definecolor{pillbg}{gray}{0.92}
-\definecolor{pillfg}{gray}{0.20}
+% ----- Pill macro: small badge for links (e.g. [code], [preprint]) -----
+% Tinted in the link colour so it reads as clickable.
+\definecolor{pillbg}{RGB}{226,234,244}
+\colorlet{pillfg}{cvlink}
 % \strut forces a consistent height regardless of whether the label has
 % descenders ("preprint", "policy") or not ("code", "press").
 \newcommand{\cvpill}[2]{%
@@ -80,7 +88,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[C]{\small\cvinitials{} \textperiodcentered{} \cvdate{} \textperiodcentered{} Page \thepage{} of \pageref*{LastPage}}
+\fancyfoot[C]{\footnotesize\color{cvgray}\cvinitials{} \textperiodcentered{} \cvdate{} \textperiodcentered{} Page \thepage{} of \pageref*{LastPage}}
 
 \begin{document}
 

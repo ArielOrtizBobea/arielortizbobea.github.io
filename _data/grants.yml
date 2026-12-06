@@ -53,29 +53,91 @@
   amount_total: 2400000
   amount_managed: 350000
   year_start: 2019
-  year_end: 2021
+  year_end: 2026
 
 - title: Development of an Empirical Multi-Scale Agricultural Forecast Model
   funder: USDA
   program: cooperative agreement 58-6000-9-0041
-  amount_total: 16193
-  year_start: 2020
-  year_end: 2020
+  # Awarded $16,193; closeout amendment 2 (Feb 2022) removed the unspent $5,843.32,
+  # leaving $10,350 (RASS OSP 91052, 09/2019 to 08/2021).
+  amount_total: 10350
+  year_start: 2019
+  year_end: 2021
 
 - title: Evolving agricultural credit markets and resilience of the US farm sector
   funder: USDA National Institute of Food and Agriculture
-  program: AFRI
+  program: AFRI, subaward from Kansas State University
   role: Co-PI
   amount_total: 500000
   amount_approx: true
+  amount_managed: 150000
   year_start: 2021
-  year_end: 2023
+  year_end: 2024
 
 - title: R&D and agricultural productivity in a changing climate
   funder: USDA National Institute of Food and Agriculture
   program: AFRI
   role: Project Director
-  amount_total: 500000
-  amount_approx: true
+  amount_total: 497196
   year_start: 2021
+  year_end: 2025
+
+- title: Investigating the financial impact of extreme weather on Midwestern farmers over time and by farming system
+  funder: Environmental Defense Fund
+  program: EDF-Cornell Atkinson joint research
+  role: Cornell PI
+  amount_total: 80843
+  year_start: 2021
+  year_end: 2021
+
+- title: Climate change, pollen and asthma attacks
+  funder: Cornell University, Office of Academic Integration and Cornell Atkinson Center for Sustainability
+  program: Multi-Investigator Seed Grant
+  role: Contact PI
+  collaborators: With Jing Li (Weill Cornell Medicine) and Michele Baggio (University of Connecticut)
+  amount_total: 75000
+  year_start: 2022
   year_end: 2023
+
+- title: "AI-LEAF: AI Institute for Agriculture and Forest Mitigation and Adaptation to Climate Change (Theme 3, Ag-Forestry-AI)"
+  funder: USDA National Institute of Food and Agriculture
+  program: AI Institute, subaward from the University of Minnesota
+  role: Senior Personnel
+  amount_total: 6110826
+  year_start: 2023
+  year_end: 2028
+
+- title: Preparing U.S. pome fruit production for extreme temperatures in a changing climate
+  funder: USDA National Institute of Food and Agriculture
+  program: Specialty Crop Research Initiative, subaward from Washington State University
+  role: Co-PI
+  collaborators: PI Lailiang Cheng, with 5 other co-PIs
+  amount_total: 2115213
+  amount_managed: 153375
+  year_start: 2024
+  year_end: 2028
+
+- title: "Soil health and farmland value: an exploration into the capitalization of soil health practices"
+  funder: Environmental Defense Fund
+  program: EDF-Cornell Atkinson joint research
+  amount_total: 210478
+  year_start: 2026
+  year_end: 2028
+
+- title: "De-risking regenerative agriculture: field-scale optimization via knowledge-guided machine learning"
+  funder: Cornell University
+  program: Future of American Agriculture Initiative, Faculty Research Grant
+  role: Co-PI
+  collaborators: PI Dominic Woolf
+  amount_total: 500000
+  year_start: 2026
+  year_end: 2028
+
+- title: "Sustainable food systems for healthy people: a framework for integrating sustainable agriculture, food is medicine and healthcare in the United States"
+  funder: Kern Family Foundation
+  role: Co-PI
+  collaborators: PI Mario Herrero, with 9 other co-PIs
+  amount_total: 17477773
+  amount_managed: 100420
+  year_start: 2027
+  year_end: 2030

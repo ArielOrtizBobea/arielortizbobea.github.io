@@ -795,16 +795,7 @@
   venue: "NY State Association for Food Protection (NYSAFP) Annual Conference"
   location: "Online"
   non_research: true
-  # NOTE: NYSAFP appears twice on your CV (Sep 2020 and Sep 25, 2020) with the
-  # same paper title — likely a duplicate. Please confirm whether to merge.
-
-- title: '"Has anthropogenic climate change already affected global agricultural productivity?"'
-  presenter: Ariel Ortiz-Bobea
-  date: 2020-09-01
-  date_approx: true
-  venue: "New York State Association for Food Protection 98th Annual Meeting"
-  location: "Online"
-  non_research: true
+  # Merged Nov 27, 2026: a second entry ("98th Annual Meeting", Sep 2020, approximate date) was the same talk.
 
 - presenter: Ariel Ortiz-Bobea
   date: 2020-08-19

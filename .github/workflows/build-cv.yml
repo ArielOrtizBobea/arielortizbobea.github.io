@@ -44,7 +44,7 @@ jobs:
           tlmgr update --self
           tlmgr install \
             libertinus libertinus-otf libertinus-type1 \
-            lastpage needspace fancyhdr enumitem
+            lastpage needspace fancyhdr enumitem microtype
           true  # always succeed; let pdflatex auto-install anything else
 
       - name: Build CV
