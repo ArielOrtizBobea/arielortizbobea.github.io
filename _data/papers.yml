@@ -27,6 +27,7 @@
 #   abstract_label  Label for the collapsible block (default: "abstract"; override with "first paragraph", etc.)
 #   thumbnail       Path to a square key-figure image (shown on the left of the entry)
 #   links           Array of {label, url} for additional resources (code, preprint, press release, award, etc.)
+#   hide_web        When true, the entry is left off the website. The CV still lists it.
 #   featured_home   When true, paper appears in the "Recent Publications" tiles on the home page
 #                   (sorted newest first).
 #   volume          Journal volume number (e.g. 122). CV rendering only.
@@ -54,6 +55,7 @@
   authors:
     - Ariel Ortiz-Bobea
   status: "In preparation"
+  hide_web: true
   # thumbnail: /assets/images/papers/
 
 - title: "Creative destruction or lasting decline? Evidence from U.S. post-disaster recovery"
@@ -91,6 +93,7 @@
     - Stefano Galelli
     - Ariel Ortiz-Bobea
   status: "In preparation"
+  hide_web: true
   # thumbnail: /assets/images/papers/
 
 - title: "Unmanaged retreat: housing investment and relocation under wildfire risk"
@@ -98,6 +101,7 @@
     - Yurou He
     - Ariel Ortiz-Bobea
   status: "In preparation"
+  hide_web: true
   # thumbnail: /assets/images/papers/
 
 - title: "Disasters, property tax assessments, and tax burden inequality"
@@ -105,6 +109,7 @@
     - Yurou He
     - Ariel Ortiz-Bobea
   status: "In preparation"
+  hide_web: true
   # thumbnail: /assets/images/papers/
 
 # Earlier version of the Prieto-Galelli paper above (SSRN 6575898), kept for reference.

@@ -268,7 +268,8 @@ permalink: /research/
   cv/build_cv.R.
 {%- endcomment -%}
 {%- assign stages = "In preparation|Under review|Revisions requested (R1)|Resubmitted (R1)|Revisions requested (R2)|Resubmitted (R2)|Revisions requested (R3)|Resubmitted (R3)|Accepted" | split: "|" -%}
-{%- assign not_published = papers | where_exp: "p", "p.status != 'Published'" -%}
+{%- comment -%} `hide_web: true` keeps an entry off this page; the CV still lists it. {%- endcomment -%}
+{%- assign not_published = papers | where_exp: "p", "p.status != 'Published'" | where_exp: "p", "p.hide_web != true" -%}
 {%- assign in_progress = "" | split: "" -%}
 {%- for p in not_published -%}
   {%- unless stages contains p.status -%}{%- assign in_progress = in_progress | push: p -%}{%- endunless -%}
@@ -277,7 +278,7 @@ permalink: /research/
   {%- assign batch = not_published | where: "status", s -%}
   {%- assign in_progress = in_progress | concat: batch -%}
 {%- endfor -%}
-{%- assign published = papers | where: "status", "Published" -%}
+{%- assign published = papers | where: "status", "Published" | where_exp: "p", "p.hide_web != true" -%}
 
 <h2>In progress</h2>
 <div class="papers-grid">
