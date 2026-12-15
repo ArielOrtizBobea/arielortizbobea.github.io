@@ -73,7 +73,7 @@
       {%- endif -%}
     </div>
     {%- if paper.journal -%}
-    <div class="paper-journal">{{ paper.journal }}</div>
+    <div class="paper-journal">{%- if paper.type == "chapter" -%}<span class="paper-type">book chapter</span>{%- endif -%}{{ paper.journal }}</div>
     {%- endif -%}
     {%- if paper.status and paper.status != "Published" -%}
     <div class="paper-status-line"><span class="paper-status">{{ paper.status }}</span></div>

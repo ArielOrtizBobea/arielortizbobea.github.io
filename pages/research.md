@@ -118,6 +118,20 @@ permalink: /research/
   font-size: 0.95rem;
   color: #495057;
 }
+.research-page .paper-type {
+  display: inline-block;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0 6px;
+  margin-right: 0.4rem;
+  border-radius: 3px;
+  color: #6c757d;
+  border: 1px solid #adb5bd;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+}
 .research-page .paper-status-line {
   margin-top: 0.2rem;
   margin-bottom: 0.2rem;
@@ -246,8 +260,7 @@ permalink: /research/
 
 {%- assign papers = site.data.papers -%}
 {%- comment -%}
-  "Papers" and "Book chapters" hold only entries that are out online (status
-  "Published").
+  "Publications" holds only papers that are out online (status "Published").
   Everything else is "In progress", ordered by stage: least advanced at the
   top, accepted-but-not-yet-online at the bottom (keeping their "Accepted"
   badge). Ties keep file order. Statuses not in `stages` are listed first so
@@ -265,13 +278,6 @@ permalink: /research/
   {%- assign in_progress = in_progress | concat: batch -%}
 {%- endfor -%}
 {%- assign published = papers | where: "status", "Published" -%}
-{%- comment -%}
-  Published entries split in two lists, each numbered on its own: book
-  chapters (`type: chapter`) and papers (everything else). cv/build_cv.R
-  splits on the same field.
-{%- endcomment -%}
-{%- assign published_chapters = published | where: "type", "chapter" -%}
-{%- assign published_papers = published | where_exp: "p", "p.type != 'chapter'" -%}
 
 <h2>In progress</h2>
 <div class="papers-grid">
@@ -284,9 +290,26 @@ permalink: /research/
 {%- endfor -%}
 </div>
 
-<h2>Papers</h2>
-{% include published_list.html items=published_papers %}
-
-<h2>Book chapters</h2>
-{% include published_list.html items=published_chapters %}
+{%- comment -%}
+  Papers and book chapters share one list and one numbering. A chapter
+  (`type: chapter` in papers.yml) gets a "book chapter" label next to its
+  venue. The CV lists chapters in their own section, so its paper count is
+  lower than the number at the top of this list.
+{%- endcomment -%}
+<h2>Publications</h2>
+{%- assign years = published | map: "year" | uniq | sort | reverse -%}
+{%- assign counter = published.size -%}
+<div class="papers-grid">
+{%- for yr in years -%}
+  {%- assign year_papers = published | where: "year", yr -%}
+  {%- for paper in year_papers -%}
+    <div class="cell-year">{%- if forloop.first -%}{{ yr }}{%- endif -%}</div>
+    <div class="cell-num">{{ counter }}.</div>
+    <div class="cell-paper">
+      {% include paper_entry.html %}
+    </div>
+    {%- assign counter = counter | minus: 1 -%}
+  {%- endfor -%}
+{%- endfor -%}
+</div>
 </div>

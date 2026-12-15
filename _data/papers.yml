@@ -7,19 +7,20 @@
 #     Accepted. Ties keep file order, so within a stage put the most recent
 #     work first. The IN PROGRESS block below is kept in that same order for
 #     readability, but the ordering is enforced at render time.
-#   - "Journal articles" and "Book chapters" sections: entries where
-#     status == "Published", i.e. only papers already out online with an
-#     active link, grouped by year, newest first. An entry with
-#     `type: chapter` goes under "Book chapters"; every other one is a journal
-#     article. Once an accepted paper goes online, set status to "Published",
-#     add the doi, and move it into its year block.
+#   - "Publications" section: entries where status == "Published", i.e. only
+#     papers already out online with an active link, grouped by year, newest
+#     first. Book chapters (`type: chapter`) sit in the same list with a "book
+#     chapter" label; the CV moves them to their own section. Once an accepted
+#     paper goes online, set status to "Published", add the doi, and move it
+#     into its year block.
 #
 # Required fields:  title, authors, status
 #
 # Optional fields:
 #   journal         Journal or book name (shown after status for in-progress, alone for published)
 #   type            "chapter" for a book chapter (journal then holds the book's title). Leave it
-#                   out for a journal article. The CV and the research page both split on it.
+#                   out for a journal article. The research page labels it; the CV lists it
+#                   under Book Chapters.
 #   year            Publication year (used to group under "Publications")
 #   doi             Primary URL — the title becomes clickable
 #   abstract        Full abstract or summary text
