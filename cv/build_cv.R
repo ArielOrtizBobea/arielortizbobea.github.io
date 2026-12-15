@@ -211,6 +211,12 @@ is_publication <- function(p) {
   identical(p$status, "Published")
 }
 
+# Book chapters carry `type: chapter` in papers.yml and get their own section.
+# pages/research.md splits its lists on the same field.
+is_chapter <- function(p) {
+  identical(p$type, "chapter")
+}
+
 # Stage order for "Work in progress": least advanced at the top, accepted at
 # the bottom. Ties keep file order; statuses not listed here sort first.
 # Keep in sync with `stages` in pages/research.md.
@@ -410,10 +416,7 @@ numbered_entry <- function(num, body) {
 
 # ----- Publications (published + accepted, newest at top, numbered oldest=1) -----
 build_publications <- function() {
-  pub <- Filter(function(p) {
-    is_publication(p) &&
-      (is.null(p$journal) || !grepl("^Chapter in", p$journal))
-  }, papers)
+  pub <- Filter(function(p) is_publication(p) && !is_chapter(p), papers)
   if (length(pub) == 0) return(character(0))
   # Display newest first, but assign numbers so the oldest paper is 1.
   pub <- pub[order(vapply(pub, function(p) -as.integer(p$year %||% 0L), integer(1)))]
@@ -446,10 +449,7 @@ build_publications <- function() {
 
 # ----- Book Chapters -----
 build_book_chapters <- function() {
-  ch <- Filter(function(p) {
-    is_publication(p) &&
-      !is.null(p$journal) && grepl("^Chapter in", p$journal)
-  }, papers)
+  ch <- Filter(function(p) is_publication(p) && is_chapter(p), papers)
   if (length(ch) == 0) return(character(0))
   ch <- ch[order(vapply(ch, function(p) -as.integer(p$year %||% 0L), integer(1)))]
   # Same layout and numbering as Publications (newest at top, oldest = 1).
@@ -462,9 +462,10 @@ build_book_chapters <- function() {
       paste0("``", tex_escape(p$title), "''")
     }
     auths <- render_authors(p$authors)
+    # `journal` holds the book's title for a chapter.
     out <- c(out, numbered_entry(length(ch) - i + 1L, paste0(
-      auths, ", ", title, ". \\textit{", tex_escape(p$journal), "} (",
-      as.character(p$year), ")."
+      auths, ", ", title, ". In \\textit{", tex_escape(p$journal), "} (",
+      as.character(p$year), ").", render_link_pills(p$links)
     )))
   }
   out

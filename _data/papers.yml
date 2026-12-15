@@ -7,15 +7,19 @@
 #     Accepted. Ties keep file order, so within a stage put the most recent
 #     work first. The IN PROGRESS block below is kept in that same order for
 #     readability, but the ordering is enforced at render time.
-#   - "Publications" section: entries where status == "Published", i.e. only
-#     papers already out online with an active link, grouped by year, newest
-#     first. Once an accepted paper goes online, set status to "Published",
+#   - "Journal articles" and "Book chapters" sections: entries where
+#     status == "Published", i.e. only papers already out online with an
+#     active link, grouped by year, newest first. An entry with
+#     `type: chapter` goes under "Book chapters"; every other one is a journal
+#     article. Once an accepted paper goes online, set status to "Published",
 #     add the doi, and move it into its year block.
 #
 # Required fields:  title, authors, status
 #
 # Optional fields:
 #   journal         Journal or book name (shown after status for in-progress, alone for published)
+#   type            "chapter" for a book chapter (journal then holds the book's title). Leave it
+#                   out for a journal article. The CV and the research page both split on it.
 #   year            Publication year (used to group under "Publications")
 #   doi             Primary URL — the title becomes clickable
 #   abstract        Full abstract or summary text
@@ -1005,6 +1009,7 @@
   status: "Published"
   year: 2021
   journal: "Handbook of Agricultural Economics"
+  type: chapter
   doi: https://www.sciencedirect.com/science/article/pii/S1574007221000025
   abstract: >
     Agriculture is arguably the most climate-sensitive sector of the economy. Growing
@@ -1297,7 +1302,8 @@
     - Ariel Ortiz-Bobea
   status: "Published"
   year: 2018
-  journal: "Chapter in Climate Smart Agriculture"
+  journal: "Climate Smart Agriculture"
+  type: chapter
   doi: https://doi.org/10.1007/978-3-319-61194-5_8
   abstract: >
     Over the past several decades, maize yields in the US Midwest have risen at about 17%
@@ -1323,7 +1329,8 @@
     - Ariel Ortiz-Bobea
   status: "Published"
   year: 2018
-  journal: "Chapter in California Agriculture: Dimensions and Issues"
+  journal: "California Agriculture: Dimensions and Issues"
+  type: chapter
   doi: https://s.giannini.ucop.edu/uploads/giannini_public/56/a1/56a1a83d-16d2-4f0d-85df-35be6ed1dafc/climatechange.pdf
   abstract: |
     Recent climate projections indicate an unambiguous warming across California and all

@@ -1,0 +1,23 @@
+{%- comment -%}
+  One numbered list of published entries, grouped by year, newest first, with
+  the oldest entry numbered 1. Used twice on pages/research.md, once for papers
+  and once for book chapters, so each list keeps its own numbering. The CV
+  (cv/build_cv.R) numbers the two lists the same way.
+  Parameter: items, the entries to list.
+{%- endcomment -%}
+{%- assign items = include.items -%}
+{%- assign years = items | map: "year" | uniq | sort | reverse -%}
+{%- assign counter = items.size -%}
+<div class="papers-grid">
+{%- for yr in years -%}
+  {%- assign year_papers = items | where: "year", yr -%}
+  {%- for paper in year_papers -%}
+    <div class="cell-year">{%- if forloop.first -%}{{ yr }}{%- endif -%}</div>
+    <div class="cell-num">{{ counter }}.</div>
+    <div class="cell-paper">
+      {% include paper_entry.html %}
+    </div>
+    {%- assign counter = counter | minus: 1 -%}
+  {%- endfor -%}
+{%- endfor -%}
+</div>
