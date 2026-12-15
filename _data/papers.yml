@@ -253,19 +253,23 @@
 
 # ---------- ACCEPTED (forthcoming, not yet online) ----------
 
+# ======================== PUBLICATIONS ========================
+
+# ---------- 2026 ----------
+
 - title: "Nighttime heat drives nonlinear milk yield losses and economic costs across US dairy systems"
   authors:
-    - Eukyoung Choi
-    - Frances Davenport
+    - Eunkyoung Choi
+    - Frances V. Davenport
     - Ziyi Lin
     - Ariel Ortiz-Bobea
-    - Kristan Reed
+    - Kristan F. Reed
     - Ermias Kebreab
-    - Nathaniel Mueller
-  status: "Accepted"
+    - Nathaniel D. Mueller
+  status: "Published"
   journal: "Nature Food"
   year: 2026
-  doi: https://doi.org/10.21203/rs.3.rs-8227805/v1
+  doi: https://doi.org/10.1038/s43016-026-01472-4
   abstract: >
     Climate change threatens dairy production, yet a full understanding of these risks
     remains limited by a combination of coarse yield data and simplified models. Here we
@@ -280,10 +284,9 @@
     of yield sensitivity to multiple weather stressors and reveals opportunities to enhance
     yields in US dairy systems.
   thumbnail: /assets/images/papers/2026natfood.png
-
-# ======================== PUBLICATIONS ========================
-
-# ---------- 2026 ----------
+  links:
+    - { label: "preprint", url: "https://doi.org/10.21203/rs.3.rs-8227805/v1" }
+    - { label: "coverage (Washington Post)", url: "https://www.washingtonpost.com/climate-environment/2026/12/14/how-climate-change-stresses-cows-drives-hundreds-millions-milk-losses/" }
 
 - title: "Growing more while emitting less? Decoupling U.S. agricultural production and greenhouse gas emissions"
   authors:
