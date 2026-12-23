@@ -127,10 +127,10 @@ a.course-title:hover {
     </p>
   </li>
   <li class="course-entry">
-    <span class="course-code">AEM 6851</span>
-    <span class="course-title">Monte Carlo Methods for Applied Econometrics</span>
+    <a href="https://arielortizbobea.github.io/aem6851/spring-2028/" class="course-code">AEM 6851</a>
+    <a href="https://arielortizbobea.github.io/aem6851/spring-2028/" class="course-title">Monte Carlo Methods for Applied Econometrics</a>
     <div class="offerings-stack">
-      <span class="offering-row is-upcoming"><span class="offering-link">Spring 2028</span></span>
+      <span class="offering-row is-upcoming"><a class="offering-link" href="https://arielortizbobea.github.io/aem6851/spring-2028/">Spring 2028</a></span>
     </div>
     <p class="course-description">
       Graduate course on using Monte Carlo simulation to study how estimators behave in finite samples, under the problems applied researchers commonly face. Each student completes a simulation study of an estimator of their choice, ideally tied to their own research. Aimed at PhD and advanced MS students who have taken graduate econometrics. First offering in Spring 2028.
