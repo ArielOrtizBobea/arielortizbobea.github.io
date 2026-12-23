@@ -137,10 +137,10 @@ a.course-title:hover {
     </p>
   </li>
   <li class="course-entry">
-    <span class="course-code">AEM 1500</span>
-    <span class="course-title">An Introduction to the Economics of Environmental and Natural Resources</span>
+    <a href="https://arielortizbobea.github.io/aem1500/spring-2027/" class="course-code">AEM 1500</a>
+    <a href="https://arielortizbobea.github.io/aem1500/spring-2027/" class="course-title">An Introduction to the Economics of Environmental and Natural Resources</a>
     <div class="offerings-stack">
-      <span class="offering-row is-upcoming"><span class="offering-link">Spring 2027</span></span>
+      <span class="offering-row is-upcoming"><a class="offering-link" href="https://arielortizbobea.github.io/aem1500/spring-2027/">Spring 2027</a></span>
     </div>
     <p class="course-description">
       Undergraduate introduction to using economics to understand and address environmental and natural resource problems. No prerequisites, open to students without prior economics coursework. Large-lecture format; first offering in Spring 2027, with possible guest speakers and field-oriented experiences as the course develops.
