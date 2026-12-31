@@ -982,7 +982,7 @@
     Total Factor Productivity. We find that accounting for seasonality can lead to
     substantially different estimates.
   links:
-    - { label: "code + data", url: "https://archive.ciser.cornell.edu/reproduction-packages/2882" }
+    - { label: "code + data", url: "https://doi.org/10.6077/bw96-2631" }
   thumbnail: /assets/images/papers/jaa221-fig-0004-m.jpg
 
 - title: "Heat exposure and child nutrition: Evidence from West Africa"
@@ -1030,13 +1030,13 @@
     literature. The chapter provides a hands-on introduction to new researchers in this
     area.
   links:
-    - { label: "code + data", url: "https://archive.ciser.cornell.edu/reproduction-packages/2856" }
+    - { label: "code + data", url: "https://doi.org/10.6077/fb1a-c376" }
     - { label: "preprint", url: "https://arxiv.org/abs/2105.12044" }
   thumbnail: /assets/images/papers/2021ageconhandbook.jpg
 
 - title: "How big is the 'lemons' problem? Historical evidence from French wines"
   authors:
-    - Pierre Merél
+    - Pierre Mérel
     - Ariel Ortiz-Bobea
     - Emmanuel Paroissien
   status: "Published"
@@ -1102,7 +1102,7 @@
     Latin America and the Caribbean. We also find that global agriculture has grown more
     vulnerable to ongoing climate change.
   links:
-    - { label: "code + data", url: "https://archive.ciser.cornell.edu/reproduction-packages/2840" }
+    - { label: "code + data", url: "https://doi.org/10.6077/pfsd-0v93" }
     - { label: "press release", url: "https://news.cornell.edu/stories/2021/04/climate-change-has-cost-7-years-ag-productivity-growth" }
     - { label: "video abstract", url: "https://www.youtube.com/watch?v=zsZ6vHO6xAA" }
     - { label: "discussion", url: "https://www.nature.com/articles/s41558-021-01017-6" }
@@ -1300,7 +1300,7 @@
     climate change should consider the role of policies in inducing regional specialization.
   links:
     - { label: "code + data", url: "https://doi.org/10.6077/f26v-xz15" }
-    - { label: "press release", url: "https://news.cornell.edu/stories/2018/12big-picture-look-climate-change-impact-us-agriculture-midwest-risk" }
+    - { label: "press release", url: "https://news.cornell.edu/stories/2018/12/big-picture-look-climate-change-impact-us-agriculture-midwest-risk" }
   thumbnail: /assets/images/papers/aat4343-f1.jpg
 
 - title: "US Maize Yield Growth and Countervailing Climate Change Impacts"
